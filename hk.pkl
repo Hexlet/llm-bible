@@ -17,11 +17,11 @@ local fast = new Mapping<String, Step> {
 local all = (fast) {
     // VitePress срезает типы без проверки, поэтому их проверяет tsc.
     ["typecheck"] {
-        glob = List("docs/.vitepress/**/*.ts", "docs/.vitepress/**/*.mts", "tsconfig.json", "package.json", "package-lock.json")
+        glob = List("docs/.vitepress/**/*.ts", "docs/.vitepress/**/*.mts", "tsconfig.json", "package.json", "pnpm-lock.yaml")
         check = "pnpm --silent typecheck"
     }
     ["build"] {
-        glob = List("docs/**", "package.json", "package-lock.json")
+        glob = List("docs/**", "package.json", "pnpm-lock.yaml")
         check = "pnpm --silent build"
     }
 }
