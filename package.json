@@ -11,7 +11,7 @@
   "devDependencies": {
     "@mokevnin/vitepress-mermaid": "github:mokevnin/vitepress-mermaid#v0.1.0",
     "@tabler/icons-vue": "^3.52.0",
-    "mermaid": "^12.3.0",
+    "mermaid": "^12.4.1",
     "typescript": "^7.0.2",
     "vite": "^5.4.21",
     "vitepress": "^1.6.4",
