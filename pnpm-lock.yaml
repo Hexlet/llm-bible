@@ -12,8 +12,8 @@ importers:
         specifier: github:mokevnin/vitepress-mermaid#v0.1.0
         version: https://codeload.github.com/mokevnin/vitepress-mermaid/tar.gz/6f7a18f941921e32e5b796d0b9cdbb94cbc2e91d(mermaid@12.3.0)(vue@3.5.46(typescript@7.0.2))
       '@tabler/icons-vue':
-        specifier: ^3.52.0
-        version: 3.53.0(vue@3.5.46(typescript@7.0.2))
+        specifier: ^3.55.0
+        version: 3.55.0(vue@3.5.46(typescript@7.0.2))
       mermaid:
         specifier: ^12.3.0
         version: 12.3.0
@@ -497,13 +497,13 @@ packages:
   '@shikijs/vscode-textmate@10.1.0':
     resolution: {integrity: sha512-cVBuhDQjBZaNMTwBquYfPydrUP+E3hE6oYGasx8h6ZrODIM7/r+gxLDXdd66oszbrggZHEntdE6j+5gYIVyMWQ==}
 
-  '@tabler/icons-vue@3.53.0':
-    resolution: {integrity: sha512-7+U/U4j5yozu4QSBCdJvgYCcWCA9Ik7IoDp08260J0j45v6bGH2S0WqiFDaczQx+IiSKCAEqMe9qmf7aOSzTAw==}
+  '@tabler/icons-vue@3.55.0':
+    resolution: {integrity: sha512-mLsTSckG/eCOHvwfraE+J/R6iG70TXizFUljNulHkXcWyN/4hg45ncu+9qdvl+fXqa+O3r+1HbiLm5XGWZI/Pg==}
     peerDependencies:
       vue: '>=3.0.1'
 
-  '@tabler/icons@3.53.0':
-    resolution: {integrity: sha512-7V77PESErZob7+Ie4ibDs9tjRoMmZyjr3RpxRK3KLJejwggzxrkhVunbQ7xGYewjwdUyPc6dHpMvvft0prkkzQ==}
+  '@tabler/icons@3.55.0':
+    resolution: {integrity: sha512-ngGMQcduaI9os/6YY7tcWaJamGBNSwZXdpPtfuqw+zV42//tb1JFMZNqJoFeXnLQU9EwHqX9UfR9vxUodNKZkg==}
 
   '@types/d3-array@3.2.2':
     resolution: {integrity: sha512-hOLWVbm7uRza0BYXpIIW5pxfrKe0W+D5lrFiAEYR+pb6w3N2SwSMaJbXdUfSEv+dT4MfHBLtn5js0LAWaO6otw==}
@@ -1751,12 +1751,12 @@ snapshots:
 
   '@shikijs/vscode-textmate@10.1.0': {}
 
-  '@tabler/icons-vue@3.53.0(vue@3.5.46(typescript@7.0.2))':
+  '@tabler/icons-vue@3.55.0(vue@3.5.46(typescript@7.0.2))':
     dependencies:
-      '@tabler/icons': 3.53.0
+      '@tabler/icons': 3.55.0
       vue: 3.5.46(typescript@7.0.2)
 
-  '@tabler/icons@3.53.0': {}
+  '@tabler/icons@3.55.0': {}
 
   '@types/d3-array@3.2.2': {}
 
