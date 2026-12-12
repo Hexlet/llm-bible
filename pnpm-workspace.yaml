@@ -1,0 +1,3 @@
+allowBuilds:
+  # vite 5 under vitepress pulls esbuild 0.21, whose postinstall checks its platform binary.
+  esbuild: true

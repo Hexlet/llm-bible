@@ -18,11 +18,11 @@ local all = (fast) {
     // VitePress срезает типы без проверки, поэтому их проверяет tsc.
     ["typecheck"] {
         glob = List("docs/.vitepress/**/*.ts", "docs/.vitepress/**/*.mts", "tsconfig.json", "package.json", "package-lock.json")
-        check = "npm run --silent typecheck"
+        check = "pnpm --silent typecheck"
     }
     ["build"] {
         glob = List("docs/**", "package.json", "package-lock.json")
-        check = "npm run --silent build"
+        check = "pnpm --silent build"
     }
 }
 

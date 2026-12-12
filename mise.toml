@@ -4,6 +4,7 @@ min_version = "2026.11.3"
 
 [tools]
 node = "26"
+pnpm = "12.26.0"
 hk = "2.12.0"
 pkl = "0.33.0"
 rumdl = "0.3.4"
@@ -14,7 +15,7 @@ jactionlint = "2.6.0"
 
 [tasks.setup]
 description = "Установить зависимости, git-хуки и скилы агента"
-run = ["npm ci", "hk install", { task = "skills" }]
+run = ["pnpm install --frozen-lockfile", "hk install", { task = "skills" }]
 
 # Скилы Claude Code из skills-lock.json. Файлы генерируются, в git лежит только lock.
 # Добавить скил: skills add <owner/repo> -s <имя> -a claude-code -y, затем закоммитить lock.
