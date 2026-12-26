@@ -14,6 +14,8 @@ export const sections: Section[] = [
     link: '/guide/',
     items: [
       { label: 'Оглавление руководства', link: '/guide/' },
+      { label: 'Письмо по итогам встречи', link: '/guide/meeting' },
+      { label: 'Отчёт по обращениям клиентов', link: '/guide/support' },
       { label: 'Основы', link: '/basics/' },
       {
         label: 'Устройство моделей',
