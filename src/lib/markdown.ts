@@ -42,6 +42,7 @@ export const docsMdast: MdastPlugin = ({ fileURL }) => {
   const file = chapter(fileURL)
   if (!file) return undefined
   let titled = false
+  let opened = false
   return {
     name: 'docs',
     link(node, ctx) {
@@ -54,6 +55,18 @@ export const docsMdast: MdastPlugin = ({ fileURL }) => {
         type: 'html',
         value: `<mermaid-diagram class="not-content" code="${escapeHtml(node.value)}"></mermaid-diagram>`,
       })
+    },
+    // «::: details Заголовок» … «:::» — сворачиваемый блок. Строки отделяются пустыми.
+    paragraph(node, ctx) {
+      const text = ctx.textContent(node).trim()
+      const title = /^:::\s*details\s+(.+)$/.exec(text)?.[1]
+      if (title) {
+        opened = true
+        ctx.replaceNode(node, { type: 'html', value: `<details><summary>${escapeHtml(title)}</summary>` })
+      } else if (opened && text === ':::') {
+        opened = false
+        ctx.replaceNode(node, { type: 'html', value: '</details>' })
+      }
     },
     // Заголовок страницы Starlight выводит сам.
     heading(node, ctx) {

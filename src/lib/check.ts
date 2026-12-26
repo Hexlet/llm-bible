@@ -42,6 +42,8 @@ export function checkSite(dist: string) {
         errors.push(`${page}: нет якоря ${decodeURI(link)}`)
       }
     }
+    // Блок «:::», который сайт не понял, остался бы в тексте как есть.
+    if (/<p>\s*:::/.test(html)) errors.push(`${page}: незакрытый или неизвестный блок «:::»`)
     if (page === '404.html') continue
 
     const url = `/${page.replace(/\.html$/, '')}`.replace(/(^|\/)index$/, '$1')
