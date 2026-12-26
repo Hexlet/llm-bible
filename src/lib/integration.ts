@@ -1,6 +1,6 @@
 // То, для чего у Starlight нет настройки.
 import { existsSync } from 'node:fs'
-import { mkdir, rename } from 'node:fs/promises'
+import { copyFile, mkdir, rename } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -29,6 +29,16 @@ export function docsSite(): AstroIntegration {
         }
         checkSite(dist)
       },
+    },
+  }
+}
+
+/** Поисковики знают карту сайта по прежнему адресу. Стоит в списке после плагина карты сайта. */
+export function sitemapAlias(): AstroIntegration {
+  return {
+    name: 'sitemap-alias',
+    hooks: {
+      'astro:build:done': ({ dir }) => copyFile(new URL('sitemap-index.xml', dir), new URL('sitemap.xml', dir)),
     },
   }
 }
