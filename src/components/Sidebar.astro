@@ -1,0 +1,24 @@
+---
+import Default from '@astrojs/starlight/components/Sidebar.astro'
+
+import SectionNav from './SectionNav.astro'
+---
+
+<div class="sections"><SectionNav /></div>
+<Default />
+
+<style>
+  .sections {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--sl-color-hairline);
+  }
+  .sections :global(nav) {
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+  @media (min-width: 72rem) {
+    .sections {
+      display: none;
+    }
+  }
+</style>

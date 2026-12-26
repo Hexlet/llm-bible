@@ -1,0 +1,65 @@
+---
+// Главная. Тексты и ссылки берутся из docs/index.md.
+import { LinkCard } from '@astrojs/starlight/components'
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro'
+import { getEntry } from 'astro:content'
+
+import CommunityCta from '../components/CommunityCta.astro'
+import HexletCourses from '../components/HexletCourses.astro'
+import SiteFooter from '../components/SiteFooter.astro'
+
+const home = await getEntry('home', 'index')
+if (!home) throw new Error('Нет docs/index.md')
+const { hero, features, description } = home.data
+const { image } = hero
+---
+
+<StarlightPage
+  frontmatter={{
+    title: hero.name,
+    description,
+    template: 'splash',
+    hero: {
+      title: `<span class="book-name">${hero.name}</span> ${hero.text}`,
+      tagline: hero.tagline,
+      image: {
+        html: `<img src="${image.src}" alt="${image.alt}" width="${image.width}" height="${image.height}">`,
+      },
+      actions: hero.actions.map(({ theme, text, link }) => ({
+        text,
+        link,
+        variant: theme === 'brand' ? 'primary' : 'secondary',
+        icon: link.startsWith('/') ? 'right-arrow' : 'external',
+      })),
+    },
+  }}
+>
+  <div class="not-content home">
+    <CommunityCta />
+    <div class="features">
+      {
+        features.map(({ title, details, link }) => (
+          <LinkCard title={title} description={details} href={link} />
+        ))
+      }
+    </div>
+    <HexletCourses />
+    <SiteFooter />
+  </div>
+</StarlightPage>
+
+<style>
+  .home {
+    display: grid;
+    gap: 3rem;
+  }
+  .features {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 50rem) {
+    .features {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

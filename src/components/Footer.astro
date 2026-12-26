@@ -1,0 +1,18 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro'
+
+import { chapterOf } from '../lib/pages.ts'
+import DocCta from './DocCta.astro'
+
+// У главной свой подвал, а страница 404 обходится без него.
+const isChapter = Boolean(chapterOf(Astro.locals.starlightRoute.entry))
+---
+
+{
+  isChapter && (
+    <Fragment>
+      <Default />
+      <DocCta />
+    </Fragment>
+  )
+}
