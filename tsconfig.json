@@ -1,12 +1,7 @@
 {
+  "extends": "astro/tsconfigs/strict",
   "compilerOptions": {
-    "target": "esnext",
-    "module": "nodenext",
-    "moduleResolution": "nodenext",
-    "strict": true,
-    "noEmit": true,
-    "skipLibCheck": true
+    "types": ["node"]
   },
-  "include": ["docs/.vitepress/**/*.ts", "docs/.vitepress/**/*.mts"],
-  "exclude": ["docs/.vitepress/cache", "docs/.vitepress/dist"]
+  "include": [".astro/types.d.ts", "*.ts", "src/**/*.ts"]
 }

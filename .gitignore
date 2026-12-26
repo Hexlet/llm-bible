@@ -1,6 +1,6 @@
 node_modules/
-docs/.vitepress/dist/
-docs/.vitepress/cache/
+.astro/
+dist/
 .DS_Store
 .lycheecache
 # Скилы агента ставит `mise run skills` из skills-lock.json.

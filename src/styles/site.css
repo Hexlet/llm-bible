@@ -1,0 +1,46 @@
+/* В главах много коротких разделов, поэтому заголовки мельче стандартных. */
+:root {
+  --sl-content-width: 44rem;
+  --sl-text-h1: 2rem;
+  --sl-text-h2: 1.5rem;
+  --sl-text-h3: 1.25rem;
+  --sl-text-h4: 1.1rem;
+}
+
+/* Название книги над описанием на первом экране главной. */
+.hero .book-name {
+  display: block;
+  color: var(--sl-color-text-accent);
+}
+
+.hero > img,
+.hero .hero-html img {
+  width: min(100%, 26rem);
+  height: auto;
+}
+
+mermaid-diagram {
+  display: block;
+  margin: 1.5em 0;
+  overflow-x: auto;
+  text-align: center;
+}
+
+mermaid-diagram svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* На телефоне сохраняем читаемый размер подписей: диаграмма прокручивается. */
+@media (max-width: 639px) {
+  mermaid-diagram svg {
+    min-width: 600px;
+  }
+}
+
+mermaid-diagram[data-mermaid-error] {
+  color: var(--sl-color-red);
+  font-family: var(--sl-font-mono);
+  text-align: start;
+  white-space: pre;
+}

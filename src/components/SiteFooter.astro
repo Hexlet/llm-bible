@@ -1,0 +1,83 @@
+---
+// Подвал главной: кто делает руководство, зачем и на чём основана экспертиза.
+const hexletUrl = 'https://ru.hexlet.io/?utm_source=llm-bible&utm_medium=referral&utm_campaign=footer'
+const year = new Date().getFullYear()
+---
+
+<footer class="site-footer">
+  <div>
+    <div class="columns">
+      <section>
+        <h2 class="heading">Кто мы</h2>
+        <p>
+          LLM Bible делает <a href={hexletUrl} target="_blank" rel="noopener">Хекслет</a>, онлайн-школа программирования, аналитики и ИИ. Школа работает по образовательной лицензии, у неё больше 4500 выпускников.
+        </p>
+      </section>
+      <section>
+        <h2 class="heading">Зачем это руководство</h2>
+        <p>
+          Чтобы у специалистов были общие правила работы с языковыми моделями: как ставить задачи, проверять результат, автоматизировать рутину и не рисковать данными. Руководство открыто для всех.
+        </p>
+      </section>
+      <section>
+        <h2 class="heading">Как мы проверяем материал</h2>
+        <p>
+          Сведения о моделях, тарифах и функциях сервисов мы сверяем с официальной документацией и указываем дату проверки. Заявления о пользе подкрепляем исследованиями и разобранными примерами.
+        </p>
+      </section>
+    </div>
+    <p class="copyright">© {year} Хекслет</p>
+  </div>
+</footer>
+
+<style>
+.site-footer {
+  padding-top: 48px;
+  border-top: 1px solid var(--sl-color-hairline);
+}
+
+.columns {
+  display: grid;
+  gap: 32px;
+}
+
+@media (min-width: 960px) {
+  .columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.heading {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--sl-color-white);
+}
+
+p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--sl-color-gray-2);
+}
+
+a {
+  font-weight: 500;
+  color: var(--sl-color-text-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--sl-color-accent-high);
+}
+
+.copyright {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid var(--sl-color-hairline);
+  font-size: 13px;
+  color: var(--sl-color-gray-3);
+}
+</style>
