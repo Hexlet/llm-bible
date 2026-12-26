@@ -15,6 +15,9 @@ hero:
     - theme: brand
       text: Начать читать
       link: /guide/
+    - theme: alt
+      text: Курс Хекслета для начинающих
+      link: https://ru.hexlet.io/programs/ai-for-beginners?utm_source=llm-bible&utm_medium=referral&utm_campaign=guide
 
 features:
   - title: Руководство
@@ -24,6 +27,6 @@ features:
     details: Чат-ассистенты, исследовательские сервисы, автоматизация, агенты и локальные модели.
     link: /tools/
   - title: Каталог приёмов
-    details: Постановка задачи, работа с источниками, самопроверка, вторая модель как рецензент и другие приёмы.
+    details: Постановка задачи, работа с источниками, редактура черновиков, вторая модель как рецензент и другие приёмы.
     link: /techniques/
 ---
