@@ -13,15 +13,19 @@ export const onRequest = defineRouteMiddleware((context) => {
   const path = file ? urlOf(file) : '/'
   const { title, seoTitle = title, description } = route.entry.data
 
+  const section = sectionOf(path)
+  const modified = file ? modifiedAt(file) : undefined
+
   route.head = replaceMetadata(route.head as HeadTag[], {
     path,
     title: file ? seoTitle : SITE_TITLE,
     description,
+    section,
+    modified,
   }) as typeof route.head
-  route.lastUpdated = file ? modifiedAt(file) : undefined
+  route.lastUpdated = modified
 
   // Боковое меню и переходы «Назад» и «Дальше» — только своего раздела.
-  const section = sectionOf(path)
   if (section) {
     const group = route.sidebar[sections.indexOf(section)]
     if (group?.type === 'group') route.sidebar = group.entries

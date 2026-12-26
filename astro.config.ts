@@ -3,7 +3,7 @@ import sitemap from '@astrojs/sitemap'
 import starlight from '@astrojs/starlight'
 import { defineConfig } from 'astro/config'
 
-import { docsSite } from './src/lib/integration.ts'
+import { docsSite, sitemapAlias } from './src/lib/integration.ts'
 import { docsHast, docsMdast } from './src/lib/markdown.ts'
 import { sitemapItem } from './src/lib/sitemap.ts'
 import { sections } from './src/sidebar.ts'
@@ -46,5 +46,6 @@ export default defineConfig({
       routeMiddleware: './src/routeData.ts',
     }),
     sitemap({ serialize: sitemapItem }),
+    sitemapAlias(),
   ],
 })
