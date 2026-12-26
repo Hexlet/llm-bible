@@ -20,8 +20,10 @@ local all = (fast) {
         glob = List("*.ts", "src/**/*.ts", "tsconfig.json", "package.json", "pnpm-lock.yaml")
         check = "pnpm --silent typecheck"
     }
+    // Проверка типов и сборка пишут в один кеш .astro: одновременно они ломают друг друга.
     ["build"] {
         glob = List("docs/**", "src/**", "astro.config.ts", "package.json", "pnpm-lock.yaml")
+        depends = "typecheck"
         check = "pnpm --silent build"
     }
 }
